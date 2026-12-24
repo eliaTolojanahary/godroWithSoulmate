@@ -1,0 +1,33 @@
+# Déjà fait
+
+## 1. Initialisation de Ionic
+
+On a créé le projet Ionic + Vue dans `gestion-gouter/`.
+Pour le lancer : `npm run dev`, puis ouvrir la page dans le navigateur.
+
+## 2. SQLite pour tester dans le navigateur
+
+Problème : SQLite marche sur le téléphone, mais pas directement dans le navigateur.
+Solution : on utilise `jeep-sqlite`, une version de SQLite qui tourne dans le navigateur.
+
+## Comment ça marche
+
+```
+On lance l'app
+   ↓
+main.ts appelle ouvrirBase()
+   ↓
+database.ts regarde où on est :
+   - navigateur → utilise jeep-sqlite
+   - téléphone  → utilise le vrai SQLite
+   ↓
+La base est ouverte, les tables sont créées
+   ↓
+L'app s'affiche
+   ↓
+Les écrans lisent et écrivent dans la base avec getDb()
+   ↓
+Dans le navigateur : sauvegarder() garde les données après un rechargement
+```
+
+Le même code marche donc pour tester sur PC et, plus tard, sur le téléphone.
