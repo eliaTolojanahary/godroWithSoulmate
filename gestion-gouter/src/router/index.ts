@@ -6,7 +6,7 @@ import TabsPage from '../views/TabsPage.vue';
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/tabs/tab1',
+    redirect: '/tabs/accueil',
   },
   {
     path: '/tabs/',
@@ -14,19 +14,19 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: '',
-        redirect: '/tabs/tab1',
+        redirect: '/tabs/accueil',
       },
       {
-        path: 'tab1',
-        component: () => import('@/views/Tab1Page.vue'),
+        path: 'accueil',
+        component: () => import('@/views/AccueilPage.vue'),
       },
       {
-        path: 'tab2',
-        component: () => import('@/views/Tab2Page.vue'),
+        path: 'vente',
+        component: () => import('@/views/VentePage.vue'),
       },
       {
-        path: 'tab3',
-        component: () => import('@/views/Tab3Page.vue'),
+        path: 'depense',
+        component: () => import('@/views/DepensePage.vue'),
       },
     ],
   },
