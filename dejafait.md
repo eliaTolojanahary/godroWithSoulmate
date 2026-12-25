@@ -36,6 +36,18 @@ Dans le navigateur : sauvegarder() garde les données après un rechargement
 
 Le même code marche donc pour tester sur PC et, plus tard, sur le téléphone.
 
-## Sprint 2 (25/12) : navigation, les 3 onglets 🔄
+## Sprint 2 (25/12) : navigation, les 3 onglets ✅
 
-En cours : remplacer les onglets d'exemple (Tab1, Tab2, Tab3) par Accueil, Vente et Dépense.
+On a remplacé les onglets d'exemple (Tab1, Tab2, Tab3) par les vrais :
+
+| Onglet | Fichier | Adresse |
+|---|---|---|
+| Accueil | `AccueilPage.vue` | `/tabs/accueil` |
+| Vente | `VentePage.vue` | `/tabs/vente` |
+| Dépense | `DepensePage.vue` | `/tabs/depense` |
+
+- `router/index.ts` : dit quelle page ouvrir pour chaque adresse. L'application s'ouvre sur Accueil.
+- `TabsPage.vue` : la barre du bas, avec les noms et les icônes.
+- Supprimés, car c'étaient des exemples d'Ionic : `ExploreContainer.vue`, `example.spec.ts` et `app.spec.ts`.
+
+Les pages n'ont pour l'instant qu'un titre et un texte provisoire.
