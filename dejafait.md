@@ -51,3 +51,19 @@ On a remplacé les onglets d'exemple (Tab1, Tab2, Tab3) par les vrais :
 - Supprimés, car c'étaient des exemples d'Ionic : `ExploreContainer.vue`, `example.spec.ts` et `app.spec.ts`.
 
 Les pages n'ont pour l'instant qu'un titre et un texte provisoire.
+
+## Sprint 3 (26/12) : services produit et lieu ✅
+
+On a séparé le code en 3 parties :
+
+| Dossier | Rôle |
+|---|---|
+| `models/` | La forme des données (`Produit`, `Lieu`) |
+| `services/` | Les requêtes SQL |
+| `views/` | L'affichage et les clics |
+
+Pas de controllers : il n'y a pas de serveur, c'est la page qui appelle le service.
+
+- `services/produit.ts` : `getAllProduits()` et `getProduitById()`.
+- `services/lieu.ts` : `getAllLieux()`.
+- `VentePage.vue` : affiche les produits et les lieux de la base. C'est provisoire, le formulaire arrive au sprint 5.
