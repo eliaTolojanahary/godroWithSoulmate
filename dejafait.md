@@ -67,3 +67,25 @@ Pas de controllers : il n'y a pas de serveur, c'est la page qui appelle le servi
 - `services/produit.ts` : `getAllProduits()` et `getProduitById()`.
 - `services/lieu.ts` : `getAllLieux()`.
 - `VentePage.vue` : affiche les produits et les lieux de la base. C'est provisoire, le formulaire arrive au sprint 5.
+
+## Sprint 4 (27/12) : service vente ✅
+
+- `models/Vente.ts` : la forme d'une vente (`Vente`), et la même avec les noms du produit et du lieu (`VenteDetail`).
+- `utils/date.ts` : `aujourdhui()` donne la date du téléphone (AAAA-MM-JJ).
+- `services/vente.ts` :
+  - `calculerVente()` : quantité × prix.
+  - `insertVente()` : enregistre une vente à la date du jour.
+  - `getVentesDuJour()` : relit les ventes du jour.
+
+Le prix est recopié dans la vente : si le prix change, les anciennes ventes restent justes.
+
+## Sprint 5 (28/12) : écran Vente, une ligne ✅
+
+`VentePage.vue` contient maintenant le formulaire :
+
+- On choisit le lieu, le produit et la quantité.
+- Le prix et le total se calculent seuls.
+- Le bouton Valider est gris si le formulaire est mal rempli.
+- Après Valider, le message « Vente enregistrée » s'affiche.
+
+Les champs restent remplis après la validation : les vider est prévu au sprint 6.
