@@ -138,3 +138,15 @@ Il n'y a pas encore d'écran : le formulaire arrive au sprint 9.
 Le bouton Valider est gris si le formulaire est mal rempli.
 Après Valider, le libellé et le montant se vident, mais la date reste, pour saisir plusieurs achats du même jour.
 Une dépense d'un autre mois est enregistrée, mais n'apparaît pas dans la liste.
+
+## Sprint 10 (02/01) : service bénéfice ✅
+
+- `models/Bilan.ts` : les trois totaux d'un mois (ventes, dépenses, bénéfice).
+- `services/bilan.ts` : `getBenefice(mois)` additionne les ventes et les dépenses du mois, puis fait la soustraction.
+
+Le bénéfice peut être négatif, si on a plus acheté que vendu dans le mois.
+Un mois sans vente ni dépense donne 0.
+
+Le service s'appelle `bilan.ts`, et non `stat.ts` comme prévu au départ.
+
+Il n'y a pas encore d'écran : l'Accueil affiche ces totaux au sprint 11.

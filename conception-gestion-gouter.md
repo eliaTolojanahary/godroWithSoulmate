@@ -100,7 +100,7 @@ En Vue, un service est un simple fichier TypeScript qui exporte des fonctions. L
 | `lieu.ts` | `getAllLieux()` |
 | `vente.ts` | `calculerVente()`, `insertVente()`, `getVentesDuJour()` |
 | `depense.ts` | `insertDepense()`, `getDepensesDuMois()` |
-| `stat.ts` | `getBenefice(mois)` |
+| `bilan.ts` | `getBenefice(mois)` |
 
 Organisation du projet :
 
