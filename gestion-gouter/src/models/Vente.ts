@@ -13,3 +13,9 @@ export interface VenteDetail extends Vente {
   produit_nom: string;
   lieu_nom: string;
 }
+
+/** Une ligne du formulaire, prête à être enregistrée. */
+export interface LigneVente {
+  produitId: number;
+  qtt: number;
+}

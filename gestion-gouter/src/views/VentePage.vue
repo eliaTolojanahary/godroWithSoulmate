@@ -12,23 +12,40 @@
             <ion-select-option v-for="l in lieux" :key="l.id" :value="l.id">{{ l.nom }}</ion-select-option>
           </ion-select>
         </ion-item>
+      </ion-list>
+
+      <ion-list v-for="ligne in lignes" :key="ligne.id">
         <ion-item>
-          <ion-select v-model="produitId" label="Produit" placeholder="Choisir" interface="popover">
+          <ion-select v-model="ligne.produitId" label="Produit" placeholder="Choisir" interface="popover">
             <ion-select-option v-for="p in produits" :key="p.id" :value="p.id">{{ p.nom }}</ion-select-option>
           </ion-select>
         </ion-item>
         <ion-item>
-          <ion-input v-model="qtt" label="Quantité" type="number" inputmode="numeric" min="1" />
+          <ion-input v-model="ligne.qtt" label="Quantité" type="number" inputmode="numeric" min="1" />
         </ion-item>
         <ion-item>
-          <ion-label>Prix</ion-label>
-          <ion-note slot="end">{{ prix }} Ar</ion-note>
-        </ion-item>
-        <ion-item>
-          <ion-label>Total</ion-label>
-          <ion-note slot="end">{{ total }} Ar</ion-note>
+          <ion-label>
+            Total : {{ totalLigne(ligne) }} Ar
+            <p>Prix : {{ prixLigne(ligne) }} Ar</p>
+          </ion-label>
+          <ion-button
+            v-if="lignes.length > 1"
+            slot="end"
+            fill="clear"
+            color="danger"
+            :disabled="enCours"
+            @click="retirerLigne(ligne.id)"
+          >
+            Retirer
+          </ion-button>
         </ion-item>
       </ion-list>
+
+      <ion-button expand="block" fill="outline" :disabled="enCours" @click="ajouterLigne">Ajouter un produit</ion-button>
+      <ion-item>
+        <ion-label>Total général</ion-label>
+        <ion-note slot="end">{{ totalGeneral }} Ar</ion-note>
+      </ion-item>
       <ion-button expand="block" :disabled="!valide || enCours" @click="valider">Valider</ion-button>
     </ion-content>
   </ion-page>
@@ -58,27 +75,53 @@ import type { Lieu } from '@/models/Lieu';
 import type { Produit } from '@/models/Produit';
 import { getAllLieux } from '@/services/lieu';
 import { getAllProduits } from '@/services/produit';
-import { calculerVente, insertVente } from '@/services/vente';
+import { calculerVente, insertVentes } from '@/services/vente';
+
+interface LigneFormulaire {
+  id: number; // pour que Vue reconnaisse chaque ligne
+  produitId?: number;
+  qtt: number | string; // ion-input renvoie du texte
+}
+
+let prochainId = 1;
+function nouvelleLigne(): LigneFormulaire {
+  return { id: prochainId++, produitId: undefined, qtt: 1 };
+}
 
 const produits = ref<Produit[]>([]);
 const lieux = ref<Lieu[]>([]);
 
 const lieuId = ref<number>();
-const produitId = ref<number>();
-const qtt = ref<number | string>(1); // ion-input renvoie du texte
+const lignes = ref<LigneFormulaire[]>([nouvelleLigne()]);
 const enCours = ref(false);
 
-const prix = computed(() => produits.value.find((p) => p.id === produitId.value)?.prix_unitaire ?? 0);
-const total = computed(() => calculerVente(Number(qtt.value), prix.value));
+function ajouterLigne() {
+  lignes.value.push(nouvelleLigne());
+}
 
-/** Le formulaire est-il bien rempli ? */
+function retirerLigne(id: number) {
+  lignes.value = lignes.value.filter((l) => l.id !== id);
+}
+
+function prixLigne(ligne: LigneFormulaire): number {
+  return produits.value.find((p) => p.id === ligne.produitId)?.prix_unitaire ?? 0;
+}
+
+function totalLigne(ligne: LigneFormulaire): number {
+  return calculerVente(Number(ligne.qtt), prixLigne(ligne));
+}
+
+const totalGeneral = computed(() => lignes.value.reduce((somme, l) => somme + totalLigne(l), 0));
+
+/** Le lieu est choisi et toutes les lignes sont bien remplies. */
 const valide = computed(() => {
   const lieuChoisi = lieuId.value !== undefined;
-  const produitChoisi = produitId.value !== undefined;
-  const quantite = Number(qtt.value);
-  const quantiteBonne = Number.isInteger(quantite) && quantite > 0;
+  const lignesBonnes = lignes.value.every((ligne) => {
+    const quantite = Number(ligne.qtt);
+    return ligne.produitId !== undefined && Number.isInteger(quantite) && quantite > 0;
+  });
 
-  return lieuChoisi && produitChoisi && quantiteBonne;
+  return lieuChoisi && lignesBonnes;
 });
 
 onIonViewWillEnter(async () => {
@@ -96,7 +139,11 @@ async function valider() {
   if (!valide.value || enCours.value) return;
   enCours.value = true;
   try {
-    await insertVente(produitId.value!, lieuId.value!, Number(qtt.value));
+    await insertVentes(
+      lieuId.value!,
+      lignes.value.map((l) => ({ produitId: l.produitId!, qtt: Number(l.qtt) })),
+    );
+    lignes.value = [nouvelleLigne()]; // on vide le formulaire, le lieu reste
     await afficherMessage('Vente enregistrée');
   } catch {
     await afficherMessage("Erreur : la vente n'est pas enregistrée");
