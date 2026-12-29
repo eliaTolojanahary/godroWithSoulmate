@@ -104,3 +104,13 @@ Dans le code :
 - `models/Vente.ts` : `LigneVente`, un produit et une quantité.
 - `services/vente.ts` : `insertVentes()` remplace `insertVente()`. C'est tout ou rien : si une ligne échoue, aucune n'est enregistrée.
 - `VentePage.vue` : les lignes sont rangées dans une liste, `lignes`.
+
+## Sprint 7 (30/12) : écran Vente, ventes du jour ✅
+
+Sous le formulaire, `VentePage.vue` affiche maintenant :
+
+- La liste des ventes du jour, la plus récente en haut.
+- Le total du jour.
+- « Aucune vente aujourd'hui » s'il n'y en a pas.
+
+La liste se recharge quand on ouvre l'onglet, avec `onIonViewWillEnter()`, et après chaque validation.

@@ -47,6 +47,26 @@
         <ion-note slot="end">{{ totalGeneral }} Ar</ion-note>
       </ion-item>
       <ion-button expand="block" :disabled="!valide || enCours" @click="valider">Valider</ion-button>
+
+      <ion-list>
+        <ion-list-header>
+          <ion-label>Ventes du jour</ion-label>
+        </ion-list-header>
+        <ion-item v-if="ventes.length === 0">
+          <ion-label>Aucune vente aujourd'hui</ion-label>
+        </ion-item>
+        <ion-item v-for="v in ventes" :key="v.id">
+          <ion-label>
+            {{ v.qtt }} × {{ v.produit_nom }}
+            <p>{{ v.lieu_nom }}</p>
+          </ion-label>
+          <ion-note slot="end">{{ v.total }} Ar</ion-note>
+        </ion-item>
+        <ion-item>
+          <ion-label>Total du jour</ion-label>
+          <ion-note slot="end">{{ totalDuJour }} Ar</ion-note>
+        </ion-item>
+      </ion-list>
     </ion-content>
   </ion-page>
 </template>
@@ -59,6 +79,7 @@ import {
   IonTitle,
   IonContent,
   IonList,
+  IonListHeader,
   IonItem,
   IonLabel,
   IonNote,
@@ -73,9 +94,10 @@ import { computed, ref } from 'vue';
 
 import type { Lieu } from '@/models/Lieu';
 import type { Produit } from '@/models/Produit';
+import type { VenteDetail } from '@/models/Vente';
 import { getAllLieux } from '@/services/lieu';
 import { getAllProduits } from '@/services/produit';
-import { calculerVente, insertVentes } from '@/services/vente';
+import { calculerVente, getVentesDuJour, insertVentes } from '@/services/vente';
 
 interface LigneFormulaire {
   id: number; // pour que Vue reconnaisse chaque ligne
@@ -124,10 +146,19 @@ const valide = computed(() => {
   return lieuChoisi && lignesBonnes;
 });
 
+const ventes = ref<VenteDetail[]>([]); // ventes du jour, vide au départ
+
+const totalDuJour = computed(() => ventes.value.reduce((somme, v) => somme + v.total, 0));
+
+async function chargerVentes() {
+  ventes.value = await getVentesDuJour();
+}
+
 onIonViewWillEnter(async () => {
   produits.value = await getAllProduits();
   lieux.value = await getAllLieux();
   if (lieux.value.length === 1) lieuId.value = lieux.value[0].id;
+  await chargerVentes();
 });
 
 async function afficherMessage(message: string) {
@@ -150,5 +181,6 @@ async function valider() {
   } finally {
     enCours.value = false;
   }
+  await chargerVentes();
 }
 </script>
