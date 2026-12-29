@@ -150,3 +150,20 @@ Un mois sans vente ni dépense donne 0.
 Le service s'appelle `bilan.ts`, et non `stat.ts` comme prévu au départ.
 
 Il n'y a pas encore d'écran : l'Accueil affiche ces totaux au sprint 11.
+
+## Sprint 11 (03/01) : écran Accueil ✅
+
+`AccueilPage.vue` affiche maintenant, pour un mois :
+
+- Le total des ventes et le total des dépenses.
+- Le bénéfice, en vert, ou en rouge s'il est négatif.
+
+Les boutons `<` et `>` changent de mois. On ne peut pas aller après le mois en cours.
+Les totaux se rechargent quand on ouvre l'onglet et quand on change de mois.
+
+Dans `utils/date.ts` :
+
+- `decalerMois()` : donne le mois d'avant ou d'après.
+- `nomMois()` : écrit le mois en français, par exemple « décembre 2026 ».
+
+**La version simple est finie** : on peut vendre, dépenser et voir le bénéfice.
