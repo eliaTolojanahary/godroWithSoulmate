@@ -1,26 +1,38 @@
 import { getDb, sauvegarder } from './database';
 import { getProduitById } from './produit';
 
-import type { VenteDetail } from '@/models/Vente';
+import type { LigneVente, VenteDetail } from '@/models/Vente';
 import { aujourdhui } from '@/utils/date';
 
 export function calculerVente(qtt: number, prixUnitaire: number): number {
   return qtt * prixUnitaire;
 }
 
-/** Enregistre une vente à la date du jour, avec le prix actuel du produit. */
-export async function insertVente(produitId: number, lieuId: number, qtt: number): Promise<void> {
-  if (!Number.isInteger(qtt) || qtt <= 0) throw new Error('Quantité invalide');
+/**
+ * Enregistre une vente par ligne, à la date du jour, avec le prix actuel des produits.
+ * Tout ou rien : si une ligne échoue, aucune n'est enregistrée.
+ */
+export async function insertVentes(lieuId: number, lignes: LigneVente[]): Promise<void> {
+  if (lignes.length === 0) throw new Error('Aucune ligne');
 
-  const produit = await getProduitById(produitId);
-  if (!produit) throw new Error('Produit introuvable');
+  const date = aujourdhui();
+  const requetes = [];
 
-  const prix = produit.prix_unitaire;
-  await getDb().run(
-    `INSERT INTO vente (date, produit_id, lieu_id, qtt, prix_unitaire, total)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    [aujourdhui(), produitId, lieuId, qtt, prix, calculerVente(qtt, prix)],
-  );
+  for (const { produitId, qtt } of lignes) {
+    if (!Number.isInteger(qtt) || qtt <= 0) throw new Error('Quantité invalide');
+
+    const produit = await getProduitById(produitId);
+    if (!produit) throw new Error('Produit introuvable');
+
+    const prix = produit.prix_unitaire;
+    requetes.push({
+      statement: `INSERT INTO vente (date, produit_id, lieu_id, qtt, prix_unitaire, total)
+                  VALUES (?, ?, ?, ?, ?, ?)`,
+      values: [date, produitId, lieuId, qtt, prix, calculerVente(qtt, prix)],
+    });
+  }
+
+  await getDb().executeSet(requetes, true); // true = tout ou rien
   await sauvegarder();
 }
 

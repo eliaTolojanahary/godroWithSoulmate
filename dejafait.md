@@ -89,3 +89,18 @@ Le prix est recopié dans la vente : si le prix change, les anciennes ventes res
 - Après Valider, le message « Vente enregistrée » s'affiche.
 
 Les champs restent remplis après la validation : les vider est prévu au sprint 6.
+
+## Sprint 6 (29/12) : écran Vente, plusieurs lignes ✅
+
+On peut maintenant vendre plusieurs produits en une seule fois :
+
+- « Ajouter un produit » ajoute une ligne, « Retirer » l'enlève.
+- Chaque ligne a son prix et son total, et le total général est en bas.
+- Valider enregistre une ligne dans `vente` par produit.
+- Après Valider, le formulaire se vide, mais le lieu reste choisi.
+
+Dans le code :
+
+- `models/Vente.ts` : `LigneVente`, un produit et une quantité.
+- `services/vente.ts` : `insertVentes()` remplace `insertVente()`. C'est tout ou rien : si une ligne échoue, aucune n'est enregistrée.
+- `VentePage.vue` : les lignes sont rangées dans une liste, `lignes`.
