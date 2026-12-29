@@ -114,3 +114,15 @@ Sous le formulaire, `VentePage.vue` affiche maintenant :
 - « Aucune vente aujourd'hui » s'il n'y en a pas.
 
 La liste se recharge quand on ouvre l'onglet, avec `onIonViewWillEnter()`, et après chaque validation.
+
+## Sprint 8 (31/12) : service dépense ✅
+
+- `models/Depense.ts` : la forme d'une dépense (`Depense`).
+- `services/depense.ts` :
+  - `insertDepense()` : vérifie la date, le libellé et le montant, puis enregistre la dépense.
+  - `getDepensesDuMois()` : relit les dépenses d'un mois, la plus récente en haut.
+
+La date est choisie par l'utilisateur, car on peut noter un achat fait un autre jour.
+On reste par mois, pas par semaine : on achète environ 2 fois par mois, et le bénéfice se calcule par mois.
+
+Il n'y a pas encore d'écran : le formulaire arrive au sprint 9.
