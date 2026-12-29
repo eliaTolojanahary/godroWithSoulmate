@@ -126,3 +126,15 @@ La date est choisie par l'utilisateur, car on peut noter un achat fait un autre 
 On reste par mois, pas par semaine : on achète environ 2 fois par mois, et le bénéfice se calcule par mois.
 
 Il n'y a pas encore d'écran : le formulaire arrive au sprint 9.
+
+## Sprint 9 (01/01) : écran Dépense ✅
+
+`DepensePage.vue` contient maintenant :
+
+- Le formulaire : date (aujourd'hui au départ), libellé et montant.
+- La liste des dépenses du mois en cours, la plus récente en haut.
+- Le total du mois.
+
+Le bouton Valider est gris si le formulaire est mal rempli.
+Après Valider, le libellé et le montant se vident, mais la date reste, pour saisir plusieurs achats du même jour.
+Une dépense d'un autre mois est enregistrée, mais n'apparaît pas dans la liste.
